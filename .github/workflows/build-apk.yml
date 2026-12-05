@@ -1,28 +1,36 @@
-
 name: Build TanHall APK
+
 on:
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Unpack Android project archive
         run: |
+          rm -rf extracted
+          mkdir -p extracted
           unzip -o tanhall_android_project.zip -d extracted
-          cp -a extracted/tanhall_android_project/. .
+          cp -a extracted/. .
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
+
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
